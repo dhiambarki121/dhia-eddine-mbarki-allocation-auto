@@ -1,0 +1,35 @@
+
+services:
+  postgres:
+    container_name: postgres-sql-bsn1
+    image: postgres
+    environment:
+      POSTGRES_USER: dhia
+      POSTGRES_PASSWORD: "12345678"
+      PGDATA: /var/lib/postgresql/data
+      POSTGRES_DB: auto-loc
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    ports:
+      - "5434:5432"
+    networks:
+      - spring-demo
+    restart: unless-stopped
+
+  mail-dev:
+    container_name: maildev1
+    image: maildev/maildev
+    ports:
+      - "1081:1080"
+      - "1026:1025"
+    networks:
+      - spring-demo
+    restart: unless-stopped
+
+networks:
+  spring-demo:
+    driver: bridge
+
+volumes:
+  postgres:
+    driver: local
