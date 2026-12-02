@@ -1,0 +1,65 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h1>Inscription</h1>
+    <p class="subtitle">Créez votre compte AutoLoc en quelques secondes</p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="field">
+        <label for="fullName">Nom complet</label>
+        <input id="fullName" type="text" formControlName="fullName" placeholder="Ex: Youssef Ben Ali" />
+        @if (registerForm.get('fullName')?.touched && registerForm.get('fullName')?.hasError('required')) {
+          <small class="error-text">Le nom complet est requis.</small>
+        }
+        @if (registerForm.get('fullName')?.touched && registerForm.get('fullName')?.hasError('minlength')) {
+          <small class="error-text">Minimum 2 caractères.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="email">Adresse email</label>
+        <input id="email" type="email" formControlName="email" placeholder="nom@exemple.com" />
+        @if (registerForm.get('email')?.touched && registerForm.get('email')?.hasError('required')) {
+          <small class="error-text">L'email est requis.</small>
+        }
+        @if (registerForm.get('email')?.touched && registerForm.get('email')?.hasError('email')) {
+          <small class="error-text">Format d'email invalide.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Mot de passe</label>
+        <input id="password" type="password" formControlName="password" placeholder="Minimum 6 caractères" />
+        @if (registerForm.get('password')?.touched && registerForm.get('password')?.hasError('required')) {
+          <small class="error-text">Le mot de passe est requis.</small>
+        }
+        @if (registerForm.get('password')?.touched && registerForm.get('password')?.hasError('minlength')) {
+          <small class="error-text">Minimum 6 caractères.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="confirmPassword">Confirmer le mot de passe</label>
+        <input id="confirmPassword" type="password" formControlName="confirmPassword" placeholder="Répétez le mot de passe" />
+        @if (registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.hasError('required')) {
+          <small class="error-text">La confirmation est requise.</small>
+        }
+      </div>
+
+      @if (registerForm.touched && registerForm.hasError('passwordMismatch')) {
+        <p class="alert-error">Les mots de passe ne correspondent pas.</p>
+      }
+
+      @if (errorMessage()) {
+        <p class="alert-error">{{ errorMessage() }}</p>
+      }
+
+      <button type="submit" class="btn-submit" [disabled]="loading()">
+        {{ loading() ? 'Création...' : 'Créer mon compte' }}
+      </button>
+    </form>
+
+    <p class="switch-auth">
+      Déjà inscrit ? <a routerLink="/login">Se connecter</a>
+    </p>
+  </div>
+</div>

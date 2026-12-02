@@ -1,0 +1,76 @@
+<div class="space-page">
+  <div class="space-header">
+    <div>
+      <h1>Mon Espace</h1>
+      <p>Bienvenue, <strong>{{ authService.currentUser()?.fullName }}</strong> ({{ authService.currentUser()?.email }})</p>
+    </div>
+    <a routerLink="/catalogue" class="btn-bourbon">+ Nouvelle demande</a>
+  </div>
+
+  <section class="panel">
+    <h2>Mes voitures allouées</h2>
+
+    @if (allocationService.loading()) {
+      <p class="muted">Chargement en cours...</p>
+    } @else if (allocationService.myActiveAllocations().length === 0) {
+      <p class="muted">Aucune voiture actuellement allouée.</p>
+    } @else {
+      <div class="active-grid">
+        @for (item of allocationService.myActiveAllocations(); track item.id) {
+          <article class="active-card">
+            <div class="card-top">
+              <h3>{{ item.carBrand }} {{ item.carModel }}</h3>
+              <span class="badge status-approved">{{ statusLabel(item.status) }}</span>
+            </div>
+            <p class="dates">Du <strong>{{ item.startDate }}</strong> au <strong>{{ item.endDate }}</strong></p>
+            <p class="price">Total : <strong>{{ item.totalPrice | tndPrice }}</strong></p>
+            @if (item.adminNote) {
+              <p class="note">Note admin : {{ item.adminNote }}</p>
+            }
+          </article>
+        }
+      </div>
+    }
+  </section>
+
+  <section class="panel">
+    <h2>Historique de mes allocations</h2>
+
+    @if (allocationService.loading()) {
+      <p class="muted">Chargement de l'historique...</p>
+    } @else if (allocationService.myHistory().length === 0) {
+      <p class="muted">Vous n'avez encore effectué aucune demande d'allocation.</p>
+    } @else {
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Véhicule</th>
+              <th>Début</th>
+              <th>Fin</th>
+              <th>Montant</th>
+              <th>Statut</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (alloc of allocationService.myHistory(); track alloc.id) {
+              <tr>
+                <td><strong>{{ alloc.carBrand }} {{ alloc.carModel }}</strong></td>
+                <td>{{ alloc.startDate }}</td>
+                <td>{{ alloc.endDate }}</td>
+                <td>{{ alloc.totalPrice | tndPrice }}</td>
+                <td>
+                  <span class="badge" [ngClass]="'status-' + alloc.status.toLowerCase()">
+                    {{ statusLabel(alloc.status) }}
+                  </span>
+                </td>
+                <td>{{ alloc.adminNote || '—' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</div>

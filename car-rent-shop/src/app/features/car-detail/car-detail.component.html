@@ -1,0 +1,108 @@
+<div class="detail-page">
+  <a routerLink="/catalogue" class="back-link">&larr; Retour au catalogue</a>
+
+  @if (carService.loading()) {
+    <p class="info-box">Chargement des informations du véhicule...</p>
+  } @else if (carService.error()) {
+    <p class="error-box">{{ carService.error() }}</p>
+  } @else if (carService.selectedCar(); as car) {
+    <div class="detail-grid">
+      <div class="car-showcase">
+        <img
+          [src]="car.imageUrl || fallbackImage"
+          [alt]="car.brand + ' ' + car.model"
+          class="showcase-img"
+        />
+
+        <div class="showcase-info">
+          <div class="top-row">
+            <span class="tag-category">{{ car.category }}</span>
+            <span class="tag-status" [class.available]="car.available">
+              {{ car.available ? 'Disponible' : 'Indisponible' }}
+            </span>
+          </div>
+
+          <h1>{{ car.brand }} {{ car.model }}</h1>
+          <p class="price-highlight">{{ car.pricePerDay | tndPrice:true }}</p>
+
+          <ul class="specs-list">
+            <li><strong>Ville :</strong> {{ car.city }}</li>
+            <li><strong>Transmission :</strong> {{ car.transmission }}</li>
+            <li><strong>Places :</strong> {{ car.seats }} places</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="booking-panel">
+        <h2>Demande d'allocation</h2>
+        <p class="panel-subtitle">Sélectionnez vos dates pour estimer le montant total.</p>
+
+        @if (!car.available) {
+          <p class="warning-box">
+            Ce véhicule est actuellement marqué comme indisponible.
+          </p>
+        }
+
+        <form [formGroup]="allocationForm" (ngSubmit)="onSubmit()" class="booking-form">
+          <div class="field">
+            <label for="startDate">Date de début</label>
+            <input id="startDate" type="date" formControlName="startDate" />
+            @if (allocationForm.get('startDate')?.touched && allocationForm.get('startDate')?.hasError('required')) {
+              <small class="field-error">La date de début est obligatoire.</small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="endDate">Date de fin</label>
+            <input id="endDate" type="date" formControlName="endDate" />
+            @if (allocationForm.get('endDate')?.touched && allocationForm.get('endDate')?.hasError('required')) {
+              <small class="field-error">La date de fin est obligatoire.</small>
+            }
+          </div>
+
+          @if (allocationForm.touched && allocationForm.hasError('invalidDateRange')) {
+            <p class="form-error">
+              La date de fin doit être supérieure ou égale à la date de début.
+            </p>
+          }
+
+          <div class="summary-box">
+            <div class="summary-line">
+              <span>Durée estimée :</span>
+              <strong>{{ rentalDays() }} jour(s)</strong>
+            </div>
+            <div class="summary-line total">
+              <span>Total estimé :</span>
+              <strong>{{ estimatedTotal() | tndPrice }}</strong>
+            </div>
+          </div>
+
+          @if (successMessage()) {
+            <div class="success-box">
+              <p>{{ successMessage() }}</p>
+              <a routerLink="/my-space">Voir mes demandes dans Mon Espace &rarr;</a>
+            </div>
+          }
+
+          @if (errorMessage()) {
+            <p class="form-error">{{ errorMessage() }}</p>
+          }
+
+          <button
+            type="submit"
+            class="btn-submit"
+            [disabled]="submitting() || !car.available"
+          >
+            {{
+              submitting()
+                ? 'Envoi en cours...'
+                : authService.isAuthenticated()
+                  ? 'Confirmer la demande'
+                  : 'Se connecter pour réserver'
+            }}
+          </button>
+        </form>
+      </aside>
+    </div>
+  }
+</div>

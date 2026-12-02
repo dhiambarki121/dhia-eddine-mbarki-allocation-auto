@@ -1,0 +1,87 @@
+<div class="catalogue-page">
+  <aside class="filters-sidebar">
+    <h2>Filtres</h2>
+
+    <div class="filter-group">
+      <label for="search">Recherche</label>
+      <input
+        id="search"
+        type="text"
+        [(ngModel)]="filters.search"
+        placeholder="Marque, modèle..."
+      />
+    </div>
+
+    <div class="filter-group">
+      <label for="city">Ville</label>
+      <input
+        id="city"
+        type="text"
+        [(ngModel)]="filters.city"
+        placeholder="Ex: Tunis, Sousse..."
+      />
+    </div>
+
+    <div class="filter-group">
+      <label for="category">Catégorie</label>
+      <select id="category" [(ngModel)]="filters.category">
+        <option value="">Toutes les catégories</option>
+        @for (cat of categories; track cat) {
+          <option [value]="cat">{{ cat }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="transmission">Boîte de vitesses</label>
+      <select id="transmission" [(ngModel)]="filters.transmission">
+        <option value="">Toutes</option>
+        @for (tr of transmissions; track tr) {
+          <option [value]="tr">{{ tr }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="maxPrice">Prix max / jour (TND)</label>
+      <input
+        id="maxPrice"
+        type="number"
+        min="0"
+        [(ngModel)]="filters.maxPrice"
+        placeholder="Ex: 200"
+      />
+    </div>
+
+    <label class="checkbox-row">
+      <input type="checkbox" [(ngModel)]="filters.onlyAvailable" />
+      <span>Uniquement disponibles</span>
+    </label>
+
+    <div class="filter-actions">
+      <button type="button" class="btn-apply" (click)="applyFilters()">Appliquer</button>
+      <button type="button" class="btn-reset" (click)="resetFilters()">Réinitialiser</button>
+    </div>
+  </aside>
+
+  <main class="catalogue-content">
+    <div class="catalogue-header">
+      <h1>Catalogue des véhicules</h1>
+      <span class="results-count">{{ carService.cars().length }} véhicule(s)</span>
+    </div>
+
+    @if (carService.loading()) {
+      <p class="info-box">Chargement du catalogue...</p>
+    } @else if (carService.error()) {
+      <p class="error-box">{{ carService.error() }}</p>
+    } @else if (carService.cars().length === 0) {
+      <p class="info-box">Aucun véhicule ne correspond à vos critères.</p>
+    } @else {
+      <div class="cars-grid">
+        @for (car of carService.cars(); track car.id) {
+          <app-car-card [car]="car" (selectCar)="onSelectCar($event)" />
+        }
+      </div>
+    }
+  </main>
+</div>

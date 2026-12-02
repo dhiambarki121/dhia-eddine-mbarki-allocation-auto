@@ -1,0 +1,69 @@
+.site-footer {
+  background-color: #0b0b0b;
+  border-top: 1px solid #242424;
+  color: #b5b5b5;
+  margin-top: 4rem;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.brand-name {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.brand-name .accent {
+  color: #800020;
+}
+
+.footer-brand p {
+  margin-top: 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.footer-links,
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.footer-links h4,
+.footer-contact h4 {
+  margin: 0 0 0.4rem;
+  color: #ffffff;
+  font-size: 0.98rem;
+}
+
+.footer-links a {
+  color: #b5b5b5;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #800020;
+}
+
+.footer-contact p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.footer-bottom {
+  border-top: 1px solid #1a1a1a;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.82rem;
+  color: #888888;
+}

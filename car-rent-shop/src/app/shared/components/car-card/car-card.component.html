@@ -1,0 +1,33 @@
+<article class="car-card" [class.unavailable]="!car.available">
+  <div class="car-image-wrapper">
+    <img
+      [src]="car.imageUrl || fallbackImage"
+      [alt]="car.brand + ' ' + car.model"
+      class="car-image"
+    />
+    <span class="badge-category">{{ car.category }}</span>
+    <span class="badge-status" [class.available]="car.available">
+      {{ car.available ? 'Disponible' : 'Indisponible' }}
+    </span>
+  </div>
+
+  <div class="car-body">
+    <div class="car-header">
+      <h3 class="car-title">{{ car.brand }} {{ car.model }}</h3>
+      <span class="car-city">{{ car.city }}</span>
+    </div>
+
+    <div class="car-specs">
+      <span>{{ car.transmission === 'AUTOMATIQUE' ? 'Automatique' : 'Manuelle' }}</span>
+      <span>•</span>
+      <span>{{ car.seats }} places</span>
+    </div>
+
+    <div class="car-footer">
+      <div class="car-price">{{ car.pricePerDay | tndPrice:true }}</div>
+      <button type="button" class="btn-bourbon" (click)="onSelect()">
+        {{ car.available ? 'Louer / Détails' : 'Voir détails' }}
+      </button>
+    </div>
+  </div>
+</article>

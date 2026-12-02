@@ -1,0 +1,197 @@
+<div class="admin-page">
+  <div class="admin-header">
+    <h1>Espace Administration</h1>
+    <p>Gestion de la flotte de véhicules et validation des demandes d'allocation</p>
+  </div>
+
+  @if (feedbackMessage()) {
+    <p class="alert-success">{{ feedbackMessage() }}</p>
+  }
+  @if (errorMessage()) {
+    <p class="alert-error">{{ errorMessage() }}</p>
+  }
+
+  <!-- Section 1 : CRUD Véhicules -->
+  <section class="panel">
+    <h2>{{ editingCarId() !== null ? 'Modifier un véhicule' : 'Ajouter un véhicule' }}</h2>
+
+    <form [formGroup]="carForm" (ngSubmit)="onSaveCar()" class="car-form">
+      <div class="field">
+        <label for="brand">Marque</label>
+        <input id="brand" type="text" formControlName="brand" placeholder="Ex: Peugeot" />
+      </div>
+
+      <div class="field">
+        <label for="model">Modèle</label>
+        <input id="model" type="text" formControlName="model" placeholder="Ex: 208 GT" />
+      </div>
+
+      <div class="field">
+        <label for="category">Catégorie</label>
+        <select id="category" formControlName="category">
+          @for (cat of categories; track cat) {
+            <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="transmission">Transmission</label>
+        <select id="transmission" formControlName="transmission">
+          @for (tr of transmissions; track tr) {
+            <option [value]="tr">{{ tr }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="pricePerDay">Prix / jour (TND)</label>
+        <input id="pricePerDay" type="number" min="1" formControlName="pricePerDay" />
+      </div>
+
+      <div class="field">
+        <label for="seats">Places</label>
+        <input id="seats" type="number" min="2" max="9" formControlName="seats" />
+      </div>
+
+      <div class="field">
+        <label for="city">Ville</label>
+        <input id="city" type="text" formControlName="city" placeholder="Ex: Tunis" />
+      </div>
+
+      <div class="field">
+        <label for="imageUrl">URL Image (optionnel)</label>
+        <input id="imageUrl" type="text" formControlName="imageUrl" placeholder="https://..." />
+      </div>
+
+      <label class="checkbox-field">
+        <input type="checkbox" formControlName="available" />
+        <span>Disponible à la location</span>
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">
+          {{ editingCarId() !== null ? 'Enregistrer les modifications' : 'Ajouter le véhicule' }}
+        </button>
+        @if (editingCarId() !== null) {
+          <button type="button" class="btn-secondary" (click)="resetCarForm()">Annuler</button>
+        }
+      </div>
+    </form>
+
+    <div class="table-wrapper mt-lg">
+      <table>
+        <thead>
+          <tr>
+            <th>Véhicule</th>
+            <th>Catégorie</th>
+            <th>Ville</th>
+            <th>Prix / jour</th>
+            <th>Disponibilité</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (car of carService.cars(); track car.id) {
+            <tr>
+              <td><strong>{{ car.brand }} {{ car.model }}</strong></td>
+              <td>{{ car.category }}</td>
+              <td>{{ car.city }}</td>
+              <td>{{ car.pricePerDay | tndPrice }}</td>
+              <td>
+                <span class="badge" [class.ok]="car.available" [class.ko]="!car.available">
+                  {{ car.available ? 'Disponible' : 'Indisponible' }}
+                </span>
+              </td>
+              <td class="actions-cell">
+                <button type="button" class="btn-small" (click)="startEdit(car)">Modifier</button>
+                <button type="button" class="btn-small danger" (click)="onDeleteCar(car)">Supprimer</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 2 : Gestion des allocations -->
+  <section class="panel">
+    <div class="section-top">
+      <h2>Demandes d'allocation</h2>
+
+      <select
+        class="status-select"
+        [ngModel]="statusFilter()"
+        (ngModelChange)="onFilterStatusChange($event)"
+      >
+        <option value="">Tous les statuts</option>
+        @for (st of statuses; track st) {
+          <option [value]="st">{{ st }}</option>
+        }
+      </select>
+    </div>
+
+    @if (allocationService.adminAllocations().length === 0) {
+      <p class="muted">Aucune demande d'allocation trouvée.</p>
+    } @else {
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Client</th>
+              <th>Véhicule</th>
+              <th>Période</th>
+              <th>Total</th>
+              <th>Statut</th>
+              <th>Note admin</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (alloc of allocationService.adminAllocations(); track alloc.id) {
+              <tr>
+                <td>{{ alloc.id }}</td>
+                <td>
+                  <div><strong>{{ alloc.userFullName }}</strong></div>
+                  <small class="muted">{{ alloc.userEmail }}</small>
+                </td>
+                <td>{{ alloc.carBrand }} {{ alloc.carModel }}</td>
+                <td>{{ alloc.startDate }} &rarr; {{ alloc.endDate }}</td>
+                <td>{{ alloc.totalPrice | tndPrice }}</td>
+                <td><span class="badge status-tag">{{ alloc.status }}</span></td>
+                <td>
+                  <input
+                    type="text"
+                    class="note-input"
+                    [placeholder]="alloc.adminNote || 'Note optionnelle...'"
+                    [ngModel]="adminNotes()[alloc.id] || ''"
+                    (ngModelChange)="setNoteForAllocation(alloc.id, $event)"
+                  />
+                </td>
+                <td class="actions-cell">
+                  @if (alloc.status === 'PENDING') {
+                    <button type="button" class="btn-small approve" (click)="onApprove(alloc.id)">
+                      Accepter
+                    </button>
+                    <button type="button" class="btn-small danger" (click)="onReject(alloc.id)">
+                      Refuser
+                    </button>
+                  }
+                  @if (alloc.status === 'APPROVED') {
+                    <button type="button" class="btn-small" (click)="onReturn(alloc.id)">
+                      Marquer retournée
+                    </button>
+                  }
+                  @if (alloc.status === 'REJECTED' || alloc.status === 'RETURNED') {
+                    <span class="muted">—</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</div>

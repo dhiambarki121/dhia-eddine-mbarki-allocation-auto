@@ -1,0 +1,50 @@
+<header class="navbar">
+  <div class="navbar-container">
+    <a routerLink="/" class="logo">
+      Auto<span class="logo-accent">Loc</span>
+    </a>
+
+    <form class="search-bar" (ngSubmit)="onSearch()">
+      <input
+        type="text"
+        name="searchQuery"
+        [(ngModel)]="searchQuery"
+        placeholder="Rechercher une marque ou un modèle..."
+      />
+      <button type="submit">Rechercher</button>
+    </form>
+
+    <nav class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Accueil
+      </a>
+      <a routerLink="/catalogue" routerLinkActive="active">
+        Catalogue
+      </a>
+
+      @if (authService.isAuthenticated()) {
+        <a routerLink="/my-space" routerLinkActive="active">
+          Mon Espace
+        </a>
+
+        @if (authService.isAdmin()) {
+          <a routerLink="/admin" routerLinkActive="active" class="admin-link">
+            Admin
+          </a>
+        }
+
+        <span class="user-badge">{{ authService.currentUser()?.fullName }}</span>
+        <button type="button" class="btn-outline" (click)="logout()">
+          Déconnexion
+        </button>
+      } @else {
+        <a routerLink="/login" routerLinkActive="active" class="btn-outline">
+          Connexion
+        </a>
+        <a routerLink="/register" routerLinkActive="active" class="btn-primary">
+          Inscription
+        </a>
+      }
+    </nav>
+  </div>
+</header>

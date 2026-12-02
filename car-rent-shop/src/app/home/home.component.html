@@ -1,0 +1,36 @@
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">FLOTTE PREMIUM & URBAINE</span>
+    <h1>Conduisez l'excellence avec <span class="accent">AutoLoc</span></h1>
+    <p>
+      Des citadines agiles aux sportives de caractère. Réservez votre véhicule en quelques clics
+      et suivez toutes vos allocations depuis votre espace personnel.
+    </p>
+    <div class="hero-actions">
+      <a routerLink="/catalogue" class="btn-hero-primary">Explorer le catalogue</a>
+      <a routerLink="/register" class="btn-hero-secondary">Créer un compte</a>
+    </div>
+  </div>
+</section>
+
+<section class="featured-section">
+  <div class="section-header">
+    <div>
+      <h2>Véhicules disponibles</h2>
+      <p>Sélection prête à prendre la route dès aujourd'hui</p>
+    </div>
+    <a routerLink="/catalogue" class="link-all">Voir tout le catalogue &rarr;</a>
+  </div>
+
+  @if (carService.loading()) {
+    <p class="status-text">Chargement des véhicules...</p>
+  } @else if (featuredCars().length === 0) {
+    <p class="status-text">Aucun véhicule disponible pour le moment.</p>
+  } @else {
+    <div class="cars-grid">
+      @for (car of featuredCars(); track car.id) {
+        <app-car-card [car]="car" (selectCar)="onSelectCar($event)" />
+      }
+    </div>
+  }
+</section>

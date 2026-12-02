@@ -1,0 +1,135 @@
+.navbar {
+  background-color: #0b0b0b;
+  border-bottom: 1px solid #242424;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+
+.logo-accent {
+  color: #800020;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: #1a1a1a;
+  border: 1px solid #2e2e2e;
+  border-radius: 8px;
+  overflow: hidden;
+  flex: 1;
+  max-width: 380px;
+}
+
+.search-bar input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.search-bar button {
+  background-color: #800020;
+  color: #ffffff;
+  border: none;
+  padding: 0.55rem 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.search-bar button:hover {
+  background-color: #a00028;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: #d4d4d4;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #ffffff;
+}
+
+.nav-links a.active:not(.btn-primary):not(.btn-outline) {
+  border-bottom: 2px solid #800020;
+  padding-bottom: 2px;
+}
+
+.admin-link {
+  color: #ff8fa3 !important;
+  font-weight: 600 !important;
+}
+
+.user-badge {
+  font-size: 0.82rem;
+  color: #b5b5b5;
+  background-color: #1a1a1a;
+  border: 1px solid #2d2d2d;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #800020;
+  color: #ffffff !important;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-outline:hover {
+  background-color: rgba(128, 0, 32, 0.2);
+}
+
+.btn-primary {
+  background-color: #800020;
+  border: 1px solid #800020;
+  color: #ffffff !important;
+  padding: 0.45rem 0.95rem;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #a00028;
+}

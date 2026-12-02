@@ -1,0 +1,151 @@
+.catalogue-page {
+  max-width: 1240px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.filters-sidebar {
+  background-color: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.filters-sidebar h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+  color: #ffffff;
+  border-left: 3px solid #800020;
+  padding-left: 0.65rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.filter-group label {
+  font-size: 0.85rem;
+  color: #c4c4c4;
+  font-weight: 500;
+}
+
+.filter-group input,
+.filter-group select {
+  background-color: #121212;
+  border: 1px solid #303030;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+  border-color: #800020;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  color: #d4d4d4;
+  cursor: pointer;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 0.4rem;
+}
+
+.btn-apply,
+.btn-reset {
+  flex: 1;
+  padding: 0.6rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.btn-apply {
+  background-color: #800020;
+  color: #ffffff;
+  border: none;
+}
+
+.btn-apply:hover {
+  background-color: #a00028;
+}
+
+.btn-reset {
+  background-color: transparent;
+  color: #d4d4d4;
+  border: 1px solid #3a3a3a;
+}
+
+.btn-reset:hover {
+  border-color: #800020;
+  color: #ffffff;
+}
+
+.catalogue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.catalogue-header h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.65rem;
+}
+
+.results-count {
+  background-color: #1a1a1a;
+  border: 1px solid #2e2e2e;
+  color: #d4d4d4;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.4rem;
+}
+
+.info-box,
+.error-box {
+  background-color: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  color: #d4d4d4;
+  padding: 1.25rem;
+  border-radius: 10px;
+}
+
+.error-box {
+  border-color: #800020;
+  color: #ff9eb1;
+}
+
+@media (max-width: 860px) {
+  .catalogue-page {
+    grid-template-columns: 1fr;
+  }
+}
