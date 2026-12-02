@@ -150,6 +150,21 @@
   font-size: 0.92rem;
 }
 
+.field input[type="date"] {
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.field input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.85;
+  cursor: pointer;
+}
+
+.field input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
 .field input:focus {
   outline: none;
   border-color: #800020;

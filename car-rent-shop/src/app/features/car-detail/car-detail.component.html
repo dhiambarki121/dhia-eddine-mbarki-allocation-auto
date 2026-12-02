@@ -46,7 +46,14 @@
         <form [formGroup]="allocationForm" (ngSubmit)="onSubmit()" class="booking-form">
           <div class="field">
             <label for="startDate">Date de début</label>
-            <input id="startDate" type="date" formControlName="startDate" />
+            <input
+              #startInput
+              id="startDate"
+              type="date"
+              formControlName="startDate"
+              [min]="minDate"
+              (click)="openDatePicker(startInput)"
+            />
             @if (allocationForm.get('startDate')?.touched && allocationForm.get('startDate')?.hasError('required')) {
               <small class="field-error">La date de début est obligatoire.</small>
             }
@@ -54,7 +61,14 @@
 
           <div class="field">
             <label for="endDate">Date de fin</label>
-            <input id="endDate" type="date" formControlName="endDate" />
+            <input
+              #endInput
+              id="endDate"
+              type="date"
+              formControlName="endDate"
+              [min]="selectedDates().startDate || minDate"
+              (click)="openDatePicker(endInput)"
+            />
             @if (allocationForm.get('endDate')?.touched && allocationForm.get('endDate')?.hasError('required')) {
               <small class="field-error">La date de fin est obligatoire.</small>
             }

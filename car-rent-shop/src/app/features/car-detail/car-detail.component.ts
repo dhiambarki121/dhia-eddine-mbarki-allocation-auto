@@ -55,6 +55,7 @@ export class CarDetailComponent implements OnInit {
   readonly fallbackImage =
     'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80';
 
+  readonly minDate = new Date().toISOString().split('T')[0];
   readonly submitting = signal(false);
   readonly successMessage = signal<string | null>(null);
   readonly errorMessage = signal<string | null>(null);
@@ -110,6 +111,21 @@ export class CarDetailComponent implements OnInit {
     }
 
     this.carService.getCarById(carId).subscribe();
+  }
+
+  openDatePicker(input: HTMLInputElement): void {
+    if (input.disabled) {
+      return;
+    }
+    if (typeof input.showPicker === 'function') {
+      try {
+        input.showPicker();
+      } catch {
+        input.focus();
+      }
+    } else {
+      input.focus();
+    }
   }
 
   onSubmit(): void {
