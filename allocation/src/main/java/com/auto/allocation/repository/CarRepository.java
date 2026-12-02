@@ -19,26 +19,22 @@ public interface CarRepository extends JpaRepository<Car, Long> {
 
     // Filtres combinés optionnels pour le catalogue (catégorie, prix max, ville, recherche texte)
     @Query("""
-            SELECT c FROM Car c
-            WHERE (:onlyAvailable = false OR c.available = true)
-              AND (:category IS NULL OR c.category = :category)
-              AND (:transmission IS NULL OR c.transmission = :transmission)
-              AND (:maxPrice IS NULL OR c.pricePerDay <= :maxPrice)
-              AND (:city IS NULL OR LOWER(c.city) LIKE LOWER(CONCAT('%', :city, '%')))
-              AND (
-                  :search IS NULL
-                  OR LOWER(c.brand) LIKE LOWER(CONCAT('%', :search, '%'))
-                  OR LOWER(c.model) LIKE LOWER(CONCAT('%', :search, '%'))
-                  OR LOWER(c.city) LIKE LOWER(CONCAT('%', :search, '%'))
-              )
-            ORDER BY c.id ASC
-            """)
-    List<Car> searchCars(
-            @Param("onlyAvailable") boolean onlyAvailable,
-            @Param("category") CarCategory category,
-            @Param("transmission") Transmission transmission,
-            @Param("maxPrice") BigDecimal maxPrice,
-            @Param("city") String city,
-            @Param("search") String search
-    );
+    SELECT c FROM Car c
+    WHERE (:onlyAvailable IS NULL OR :onlyAvailable = false OR c.available = true)
+      AND (:category IS NULL OR c.category = :category)
+      AND (:transmission IS NULL OR c.transmission = :transmission)
+      AND (:maxPrice IS NULL OR c.pricePerDay <= :maxPrice)
+      AND (:city IS NULL OR CAST(:city AS string) = '' OR LOWER(c.city) LIKE LOWER(CONCAT('%', CAST(:city AS string), '%')))
+      AND (:search IS NULL OR CAST(:search AS string) = '' OR LOWER(c.brand) LIKE LOWER(CONCAT('%', CAST(:search AS string), '%'))
+           OR LOWER(c.model) LIKE LOWER(CONCAT('%', CAST(:search AS string), '%')))
+    ORDER BY c.id ASC
+    """)
+List<Car> searchCars(
+        @Param("onlyAvailable") Boolean onlyAvailable,
+        @Param("category") CarCategory category,
+        @Param("transmission") Transmission transmission,
+        @Param("maxPrice") BigDecimal maxPrice,
+        @Param("city") String city,
+        @Param("search") String search
+);
 }
