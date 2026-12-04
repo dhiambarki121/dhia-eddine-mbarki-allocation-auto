@@ -42,4 +42,4 @@ Application full-stack de gestion et de réservation de véhicules développée 
 1. Cloner le dépôt :
    ```bash
    git clone [https://github.com/dhiambarki121/dhia-eddine-mbarki-allocation-auto.git](https://github.com/dhiambarki121/dhia-eddine-mbarki-allocation-auto.git)
-   cd nom-prenom-auto-loc
+   cd dhia-eddine-mbarki-auto-loc
