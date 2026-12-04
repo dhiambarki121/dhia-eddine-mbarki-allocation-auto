@@ -9,6 +9,7 @@ import com.auto.allocation.model.enums.AllocationStatus;
 import com.auto.allocation.repository.AllocationRepository;
 import com.auto.allocation.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -141,6 +142,26 @@ public class AllocationService {
 
         Allocation saved = allocationRepository.save(allocation);
         return toResponse(saved);
+    }
+
+    @Transactional
+    public void deleteAllocation(String currentUserEmail, Long allocationId, boolean isAdmin) {
+        Allocation allocation = findAllocationById(allocationId);
+        boolean isOwner = allocation.getUser().getEmail().equalsIgnoreCase(currentUserEmail);
+
+        if (!isAdmin && !isOwner) {
+            throw new AccessDeniedException("Vous n'êtes pas autorisé à supprimer cette allocation");
+        }
+
+        if (!isAdmin && allocation.getStatus() != AllocationStatus.PENDING) {
+            throw new IllegalStateException("Seule une demande en attente (PENDING) peut être annulée par l'utilisateur");
+        }
+
+        if (allocation.getStatus() == AllocationStatus.APPROVED && allocation.getCar() != null) {
+            allocation.getCar().setAvailable(true);
+        }
+
+        allocationRepository.delete(allocation);
     }
 
     private User getUserByEmail(String email) {

@@ -59,6 +59,16 @@ export class AllocationService {
     );
   }
 
+  deleteAllocation(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/${id}`).pipe(
+      tap(() => {
+        this._myHistory.update((list) => list.filter((item) => item.id !== id));
+        this._myActiveAllocations.update((list) => list.filter((item) => item.id !== id));
+        this._adminAllocations.update((list) => list.filter((item) => item.id !== id));
+      })
+    );
+  }
+
   // Espace Admin
   loadAllAllocations(status?: AllocationStatus | ''): Observable<AllocationResponse[]> {
     this._loading.set(true);

@@ -137,4 +137,25 @@ public class AllocationController {
     public ResponseEntity<AllocationResponse> markAsReturned(@PathVariable Long id) {
         return ResponseEntity.ok(allocationService.markAsReturned(id));
     }
+
+    @DeleteMapping("/{id}")
+    @Operation(
+            summary = "Supprimer ou annuler une allocation",
+            description = "Permet au propriétaire d'annuler sa demande si elle est en statut PENDING, ou à un ADMIN de supprimer une allocation."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "204", description = "Allocation supprimée"),
+            @ApiResponse(responseCode = "403", description = "Accès refusé"),
+            @ApiResponse(responseCode = "404", description = "Demande introuvable"),
+            @ApiResponse(responseCode = "409", description = "Impossible de supprimer une allocation non PENDING pour un utilisateur standard")
+    })
+    public ResponseEntity<Void> deleteAllocation(
+            Authentication authentication,
+            @PathVariable Long id
+    ) {
+        boolean isAdmin = authentication.getAuthorities().stream()
+                .anyMatch(auth -> "ROLE_ADMIN".equals(auth.getAuthority()));
+        allocationService.deleteAllocation(authentication.getName(), id, isAdmin);
+        return ResponseEntity.noContent().build();
+    }
 }
