@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { UserSpaceComponent } from './user-space.component';
 
 describe('UserSpaceComponent', () => {
@@ -9,11 +11,16 @@ describe('UserSpaceComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [UserSpaceComponent],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(UserSpaceComponent);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {
